@@ -40,6 +40,17 @@ class HDSPIN_Ajax
             wp_send_json_error(array('message' => __('Please enter a valid email address.', 'hdwebmobile-spin-and-win')));
         }
 
+        // Per-IP cap on spins, so a script cannot farm prizes with throwaway addresses.
+        // WooCommerce's own visitor-IP helper (proxy/CDN aware), so shops behind a CDN do not
+        // share one limit across every visitor.
+        $ip        = class_exists('\\WC_Geolocation') ? \WC_Geolocation::get_ip_address() : (isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '');
+        $limit_key = 'hdspin_ip_' . md5($ip . '|' . gmdate('Ymd'));
+        $max_spins = (int) apply_filters('hdspin_max_spins_per_ip_per_day', 3);
+        $spins     = (int) get_transient($limit_key);
+        if ($max_spins > 0 && $spins >= $max_spins) {
+            wp_send_json_error(array('message' => __('Too many spins from this connection today. Please try again tomorrow.', 'hdwebmobile-spin-and-win')));
+        }
+
         if (HDSPIN_Coupon_Manager::has_email_spun($email)) {
             wp_send_json_error(array(
                 'message' => __('This email has already been used to spin.', 'hdwebmobile-spin-and-win'),
@@ -51,6 +62,7 @@ class HDSPIN_Ajax
         $segments = $options['segments'];
 
         $index = HDSPIN_Prize_Engine::pick_segment($segments);
+        set_transient($limit_key, $spins + 1, DAY_IN_SECONDS);
 
         if (-1 === $index) {
             wp_send_json_error(array('message' => __('Spin & Win is not configured yet.', 'hdwebmobile-spin-and-win')));
@@ -75,10 +87,14 @@ class HDSPIN_Ajax
             }
         }
 
+        // Optionally keep the code out of the response: it then only reaches the inbox that won it.
+        $reveal = !empty($options['reveal_code']);
+
         wp_send_json_success(array(
             'segment_index' => $index,
             'label'         => $segment['label'],
-            'code'          => $code,
+            'code'          => $reveal ? $code : null,
+            'emailed'       => $is_prize && $coupon && !$reveal,
             'expiry_date'   => $expiry_date,
         ));
     }

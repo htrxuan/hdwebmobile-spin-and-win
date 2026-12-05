@@ -69,6 +69,11 @@ class HDSPIN_Coupon_Manager
             $coupon->set_amount((float) $segment['amount']);
         }
 
+        // Tie the prize to the address that won it, so codes collected with made-up addresses
+        // cannot be redeemed by anyone else.
+        if ($is_prize) {
+            $coupon->set_email_restrictions(array($email));
+        }
         $coupon->set_individual_use(true);
         $coupon->set_usage_limit($is_prize ? 1 : 0);
         $coupon->set_date_expires(strtotime('+' . absint($expiry_days) . ' days'));

@@ -5,7 +5,7 @@ Tags: woocommerce, spin wheel, discount popup, gamification, exit intent
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -102,6 +102,11 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 
 == Changelog ==
 
+= 1.0.3 =
+* Security: prize coupons are now restricted to the email address that won them.
+* Security: spins are limited per visitor connection per day (3 by default, filter `hdspin_max_spins_per_ip_per_day`).
+* New: "Show the code on screen" setting. Untick it to send prize codes by email only.
+
 = 1.0.2 =
 * The WooCommerce > HDWebmobile Overview page now has a short introduction to Store Guardian, a separate paid plugin that test-buys from your checkout every hour. It is hidden once Store Guardian is active. No changes to this plugin's own features.
 
@@ -111,3 +116,8 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 
 = 1.0.0 =
 * Initial release: 8-segment weighted wheel, server-enforced one-spin-per-email, real page targeting, instant on-screen code reveal with backup email, delay/exit-intent trigger, cookie frequency cap, configurable coupon expiry.
+
+== Upgrade Notice ==
+
+= 1.0.3 =
+Security release: prize coupons are now tied to the winning email address. Update recommended.

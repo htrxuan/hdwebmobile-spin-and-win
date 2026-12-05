@@ -133,6 +133,11 @@
 				codeEl.textContent = data.code;
 				codeRowEl.style.display = 'flex';
 				expiryEl.textContent = data.expiry_date ? (hdspinParams.i18n.use_by + ' ' + data.expiry_date) : '';
+			} else if (data.emailed) {
+				labelEl.textContent = data.label;
+				codeEl.textContent = '';
+				codeRowEl.style.display = 'none';
+				expiryEl.textContent = hdspinParams.i18n.emailed;
 			} else {
 				labelEl.textContent = hdspinParams.i18n.no_prize;
 				codeEl.textContent = '';

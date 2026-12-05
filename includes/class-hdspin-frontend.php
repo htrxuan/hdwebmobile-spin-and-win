@@ -69,6 +69,7 @@ class HDSPIN_Frontend
                 'no_prize'      => __('So close! Try again next time.', 'hdwebmobile-spin-and-win'),
                 'use_by'        => __('Use it before', 'hdwebmobile-spin-and-win'),
                 'copied'        => __('Copied!', 'hdwebmobile-spin-and-win'),
+                'emailed'       => __('Your coupon code is on its way to your inbox.', 'hdwebmobile-spin-and-win'),
             ),
         ));
     }

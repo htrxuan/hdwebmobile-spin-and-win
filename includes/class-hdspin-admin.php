@@ -100,6 +100,7 @@ class HDSPIN_Admin
         add_settings_field('targeting', __('Show on', 'hdwebmobile-spin-and-win'), array($this, 'targeting_callback'), 'hdspin-settings', 'hdspin_section_trigger');
         add_settings_field('frequency_cap_days', __('Don\'t re-show for (days)', 'hdwebmobile-spin-and-win'), array($this, 'frequency_cap_callback'), 'hdspin-settings', 'hdspin_section_trigger');
         add_settings_field('coupon_expiry_days', __('Coupon expires after (days)', 'hdwebmobile-spin-and-win'), array($this, 'coupon_expiry_callback'), 'hdspin-settings', 'hdspin_section_trigger');
+        add_settings_field('reveal_code', __('Show the code on screen', 'hdwebmobile-spin-and-win'), array($this, 'reveal_code_callback'), 'hdspin-settings', 'hdspin_section_trigger');
 
         add_settings_section(
             'hdspin_section_segments',
@@ -132,6 +133,7 @@ class HDSPIN_Admin
             'targeting_page_ids'  => array(),
             'frequency_cap_days'  => 7,
             'coupon_expiry_days'  => 7,
+            'reveal_code'         => 1,
         );
 
         return wp_parse_args(get_option('hdspin_options', array()), $defaults);
@@ -191,6 +193,7 @@ class HDSPIN_Admin
 
         $new_input['frequency_cap_days'] = isset($input['frequency_cap_days']) ? absint($input['frequency_cap_days']) : 7;
         $new_input['coupon_expiry_days'] = isset($input['coupon_expiry_days']) ? absint($input['coupon_expiry_days']) : 7;
+        $new_input['reveal_code']        = !empty($input['reveal_code']) ? 1 : 0;
 
         return $new_input;
     }
@@ -261,6 +264,17 @@ class HDSPIN_Admin
         printf(
             '<input type="number" min="1" name="hdspin_options[coupon_expiry_days]" value="%s" class="small-text" />',
             esc_attr($options['coupon_expiry_days'])
+        );
+    }
+
+    public function reveal_code_callback()
+    {
+        $options = self::get_options();
+        printf(
+            '<label><input type="checkbox" name="hdspin_options[reveal_code]" value="1" %s /> %s</label><p class="description">%s</p>',
+            checked(1, $options['reveal_code'], false),
+            esc_html__('Show the coupon code right after the spin', 'hdwebmobile-spin-and-win'),
+            esc_html__('Untick to send prize codes only by email, so a code can only be used by someone who owns the address. Every prize coupon is limited to the winning email address either way.', 'hdwebmobile-spin-and-win')
         );
     }
 
