@@ -1,8 +1,8 @@
 === HDWebmobile Spin & Win ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, spin wheel, discount popup, gamification, exit intent
-Requires at least: 6.9
+Tags: spin wheel, discount popup, gamification, exit intent, email capture
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.3
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A gamified discount-wheel popup for WooCommerce with real page targeting and server-enforced one spin per email.
+A discount-wheel popup that collects emails, with real page targeting, one spin per email enforced on the server, and coupons tied to the winner.
 
 == Description ==
 
@@ -25,7 +25,7 @@ HDWebmobile Spin & Win shows visitors a spinning-wheel popup that awards a real,
 * Configurable coupon expiry
 * Cookie-based frequency capping so returning visitors aren't nagged repeatedly
 
-= Limitations (please read before installing) =
+= Scope & Limitations =
 * Exactly 8 fixed prize segments — not an open-ended add/remove list
 * One trigger mode active at a time: delay-based OR exit-intent, not both simultaneously
 * The frequency-cap cookie is a courtesy to avoid annoying repeat visitors — clearing cookies only re-shows the popup, it never grants a second coupon, since spin eligibility is enforced server-side per email
@@ -36,13 +36,27 @@ HDWebmobile Spin & Win shows visitors a spinning-wheel popup that awards a real,
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-spin-and-win/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-spin-and-win/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-spin-and-win` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Configure your prize segments, trigger, targeting, and coupon settings under WooCommerce > Spin & Win.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. The prize is a normal WooCommerce coupon, which works in the block-based and the classic Cart and Checkout.
+
+= Will it work with my theme? =
+The spin wheel popup is added to the page footer with its own small stylesheet, so it works with classic and block themes alike.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
