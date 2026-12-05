@@ -117,13 +117,12 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 == Changelog ==
 
 = 1.0.4 =
-* Declares compatibility with the WooCommerce Cart and Checkout blocks.
-
-= 1.0.3 =
 * Security: prize coupons are now restricted to the email address that won them.
 * Security: spins are limited per visitor connection per day (3 by default, filter `hdspin_max_spins_per_ip_per_day`).
 * New: "Show the code on screen" setting. Untick it to send prize codes by email only.
 * Improved: the WooCommerce > HDWebmobile page is now a searchable card grid, with one plugin at a time in its own view. Its styles and scripts load only on that page.
+* Declares compatibility with the WooCommerce Cart and Checkout blocks.
+* Version 1.0.3 was never published on WordPress.org; its changes ship in this release.
 
 = 1.0.2 =
 * The WooCommerce > HDWebmobile Overview page now has a short introduction to Store Guardian, a separate paid plugin that test-buys from your checkout every hour. It is hidden once Store Guardian is active. No changes to this plugin's own features.
@@ -138,7 +137,4 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 == Upgrade Notice ==
 
 = 1.0.4 =
-Compatibility release: declares Cart/Checkout block support.
-
-= 1.0.3 =
-Security release: prize coupons are now tied to the winning email address. Update recommended.
+Security release: prize coupons are now tied to the winning email address, and spins are rate-limited per visitor. Update recommended.
