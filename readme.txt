@@ -106,6 +106,7 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 * Security: prize coupons are now restricted to the email address that won them.
 * Security: spins are limited per visitor connection per day (3 by default, filter `hdspin_max_spins_per_ip_per_day`).
 * New: "Show the code on screen" setting. Untick it to send prize codes by email only.
+* Improved: the WooCommerce > HDWebmobile page is now a searchable card grid, with one plugin at a time in its own view. Its styles and scripts load only on that page.
 
 = 1.0.2 =
 * The WooCommerce > HDWebmobile Overview page now has a short introduction to Store Guardian, a separate paid plugin that test-buys from your checkout every hour. It is hidden once Store Guardian is active. No changes to this plugin's own features.
