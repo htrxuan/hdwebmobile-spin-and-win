@@ -5,7 +5,7 @@ Tags: spin wheel, discount popup, gamification, exit intent, email capture
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -116,6 +116,9 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 
 == Changelog ==
 
+= 1.0.4 =
+* Declares compatibility with the WooCommerce Cart and Checkout blocks.
+
 = 1.0.3 =
 * Security: prize coupons are now restricted to the email address that won them.
 * Security: spins are limited per visitor connection per day (3 by default, filter `hdspin_max_spins_per_ip_per_day`).
@@ -133,6 +136,9 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 * Initial release: 8-segment weighted wheel, server-enforced one-spin-per-email, real page targeting, instant on-screen code reveal with backup email, delay/exit-intent trigger, cookie frequency cap, configurable coupon expiry.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Compatibility release: declares Cart/Checkout block support.
 
 = 1.0.3 =
 Security release: prize coupons are now tied to the winning email address. Update recommended.
