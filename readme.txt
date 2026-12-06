@@ -5,7 +5,7 @@ Tags: spin wheel, discount popup, gamification, exit intent, email capture
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -119,6 +119,9 @@ Every prize coupon Spin & Win creates is a normal WooCommerce coupon, visible un
 3. The instant result reveal after spinning, showing the won discount code with its one-click copy button.
 
 == Changelog ==
+
+= 1.0.6 =
+* New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
 
 = 1.0.5 =
 * Improved: on the WooCommerce > HDWebmobile page, other HDWebmobile plugins that are on WordPress.org open WordPress's own plugin details window, where they can be installed. Plugins that are installed but inactive can be activated from their card.
