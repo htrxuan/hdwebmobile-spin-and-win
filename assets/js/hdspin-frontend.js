@@ -49,7 +49,33 @@
 			setCookie(COOKIE_NAME, '1', hdspinParams.frequency_cap_days);
 		}
 
+		var lastTyped = 0;
+		var shown = false;
+
+		document.addEventListener('input', function (e) {
+			if (!overlay.contains(e.target)) {
+				lastTyped = Date.now();
+			}
+		}, true);
+
+		// True while the visitor is filling in something else on the page.
+		function isBusy() {
+			var el = document.activeElement;
+			var inField = !!el && !overlay.contains(el) && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !/^(button|submit|checkbox|radio)$/.test(el.type);
+			return inField || Date.now() - lastTyped < 10000;
+		}
+
 		function showPopup() {
+			if (shown || getCookie(COOKIE_NAME)) {
+				return;
+			}
+			if (isBusy()) {
+				if ('delay' === hdspinParams.trigger_mode) {
+					setTimeout(showPopup, 5000);
+				}
+				return;
+			}
+			shown = true;
 			overlay.style.display = 'flex';
 		}
 
