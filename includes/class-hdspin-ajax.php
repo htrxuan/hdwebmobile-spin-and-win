@@ -51,6 +51,13 @@ class HDSPIN_Ajax
             wp_send_json_error(array('message' => __('Too many spins from this connection today. Please try again tomorrow.', 'hdwebmobile-spin-and-win')));
         }
 
+        // Parallel requests for one address must not each win a coupon. Released when the request ends.
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a named lock has no WP API and must not be cached.
+        if (!$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', 'hdspin_' . md5($wpdb->prefix . strtolower($email))))) {
+            wp_send_json_error(array('message' => __('Your spin is already being processed.', 'hdwebmobile-spin-and-win')));
+        }
+
         if (HDSPIN_Coupon_Manager::has_email_spun($email)) {
             wp_send_json_error(array(
                 'message' => __('This email has already been used to spin.', 'hdwebmobile-spin-and-win'),
